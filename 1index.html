@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0620">
+<title>生日快乐 🎂</title>
+<style id="main-style">
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    color: #fff;
+    background: radial-gradient(1200px 700px at 50% -10%, #3b1a6b 0%, #1a0b33 45%, #0a0416 100%);
+    background-attachment: fixed;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      radial-gradient(1.6px 1.6px at 18% 26%, rgba(255,255,255,.75), transparent),
+      radial-gradient(1.6px 1.6px at 72% 18%, rgba(255,255,255,.5), transparent),
+      radial-gradient(1.6px 1.6px at 42% 68%, rgba(255,255,255,.6), transparent),
+      radial-gradient(1.6px 1.6px at 86% 58%, rgba(255,255,255,.45), transparent),
+      radial-gradient(1.6px 1.6px at 10% 84%, rgba(255,255,255,.55), transparent),
+      radial-gradient(1.6px 1.6px at 60% 92%, rgba(255,255,255,.4), transparent);
+    animation: twinkle 4s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle { from { opacity: .45 } to { opacity: 1 } }
+
+  .screen {
+    position: relative;
+    z-index: 1;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
+  }
+  .screen > * {
+    margin-top: auto;
+    margin-bottom: auto;
+  }
+  .hidden { display: none !important; }
+
+  /* ============ 设置页 ============ */
+  .card {
+    width: 100%;
+    max-width: 430px;
+    padding: 24px 20px;
+    border-radius: 26px;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.16);
+    box-shadow: 0 24px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.2);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .card h1 {
+    font-size: 24px;
+    margin: 0 0 6px;
+    text-align: center;
+    letter-spacing: 1px;
+  }
+  .card .sub {
+    text-align: center;
+    font-size: 13px;
+    color: rgba(255,255,255,.65);
+    margin: 0 0 20px;
+    line-height: 1.55;
+  }
+
+  .field { margin-bottom: 16px; }
+  .label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255,255,255,.82);
+    margin-bottom: 8px;
+  }
+
+  .upload-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 48px;
+    border-radius: 14px;
+    border: 1.5px dashed rgba(255,255,255,.35);
+    background: rgba(255,255,255,.04);
+    color: rgba(255,255,255,.88);
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .upload-btn:active { background: rgba(255,255,255,.13); }
+
+  .preview {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .preview:empty { display: none; }
+  .thumb {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #22143a;
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb .rm {
+    position: absolute; top: 3px; right: 3px;
+    width: 20px; height: 20px; padding: 0;
+    border: none; border-radius: 50%;
+    background: rgba(0,0,0,.68); color: #fff;
+    font-size: 13px; line-height: 20px;
+    cursor: pointer;
+  }
+
+  textarea, .text-input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,.18);
+    background: rgba(255,255,255,.06);
+    color: #fff;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+  }
+  textarea { min-height: 78px; line-height: 1.5; resize: vertical; }
+  .text-input { height: 46px; }
+  textarea::placeholder, .text-input::placeholder { color: rgba(255,255,255,.34); }
+  textarea:focus, .text-input:focus {
+    border-color: rgba(255,160,200,.75);
+    background: rgba(255,255,255,.09);
+  }
+
+  .btn-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .primary {
+    width: 100%;
+    height: 52px;
+    border: none;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #3a0d2a;
+    background: linear-gradient(135deg, #ffd166, #ff9ec4 55%, #a78bfa);
+    box-shadow: 0 10px 26px rgba(255,140,190,.4);
+    cursor: pointer;
+  }
+  .primary:active { transform: scale(.98); }
+
+  .secondary {
+    width: 100%;
+    height: 48px;
+    border: 1px solid rgba(255,255,255,.28);
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(255,255,255,.08);
+    cursor: pointer;
+  }
+  .secondary:active { background: rgba(255,255,255,.16); }
+
+  .tip-note {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: rgba(255,255,255,.58);
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  /* ============ 场景页（接收者打开直接看到蛋糕） ============ */
+  .blow-check {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    width: 0;
+    height: 0;
+  }
+
+  .scene-inner {
+    width: 100%;
+    max-width: 390px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* 吹灭后显示照片和祝福 */
+  .reveal-area {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(16px) scale(.95);
+    max-height: 0;
+    overflow: hidden;
+    transition: opacity .65s ease, transform .65s ease, max-height .65s ease;
+  }
+
+  /* 纯 CSS 联动：勾选后显示照片和祝福 */
+  #blow-check:checked ~ .scene-inner .reveal-area {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    max-height: 700px;
+    margin-bottom: 14px;
+  }
+
+  .photos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    max-width: 330px;
+    margin-bottom: 12px;
+  }
+  .photo {
+    --rot: -2.5deg;
+    background: #fff;
+    padding: 5px 5px 14px;
+    border-radius: 4px;
+    box-shadow: 0 8px 22px rgba(0,0,0,.5);
+    transform: rotate(var(--rot));
+    animation: pop .5s cubic-bezier(.2,1.4,.5,1) backwards;
+  }
+  .photo:nth-child(even) { --rot: 2.5deg; }
+  .photo img {
+    display: block;
+    width: 64px; height: 64px;
+    object-fit: cover;
+    border-radius: 2px;
+    background: #eee;
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(.5) rotate(var(--rot)); }
+    to   { opacity: 1; transform: scale(1) rotate(var(--rot)); }
+  }
+
+  .greet {
+    font-size: 19px;
+    line-height: 1.55;
+    font-weight: 700;
+    text-align: center;
+    margin: 0 0 4px;
+    max-width: 330px;
+    background: linear-gradient(90deg, #ffd6e8, #ffe9a8 45%, #a8e6ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .before-title {
+    font-size: 19px;
+    font-weight: 700;
+    text-align: center;
+    margin: 0 0 6px;
+    color: #ffe6f0;
+    letter-spacing: .5px;
+  }
+
+  #blow-check:checked ~ .scene-inner .before-title {
+    display: none;
+  }
+
+  /* ---- 蛋糕 ---- */
+  .cake-wrap { position: relative; margin: 4px 0 2px; }
+
+  .cake {
+    position: relative;
+    width: 220px;
+    height: 210px;
+  }
+  .cake.bounce { animation: bounce .9s ease; }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0) }
+    30%      { transform: translateY(-16px) }
+    60%      { transform: translateY(-6px) }
+  }
+
+  .plate {
+    position: absolute;
+    left: 50%; bottom: 0;
+    transform: translateX(-50%);
+    width: 210px; height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(#f2f6ff, #a9b8d2);
+    box-shadow: 0 10px 26px rgba(0,0,0,.45);
+  }
+
+  .cake-body {
+    position: absolute;
+    left: 50%; bottom: 12px;
+    transform: translateX(-50%);
+    width: 150px; height: 94px;
+    border-radius: 10px 10px 14px 14px;
+    background: linear-gradient(180deg, #ffe0ea 0%, #ffc2d6 45%, #ff9fbe 100%);
+    box-shadow: inset -10px 0 18px rgba(255,255,255,.55), 0 6px 22px rgba(255,120,170,.35);
+  }
+  .cake-body::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 38px;
+    height: 10px;
+    background: rgba(255,255,255,.55);
+  }
+
+  .cake-top {
+    position: absolute;
+    left: 50%; bottom: 90px;
+    transform: translateX(-50%);
+    width: 162px; height: 30px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 30%, #fff, #ffeaf2 68%, #ffd9e6);
+    box-shadow: 0 4px 14px rgba(255,150,190,.55);
+  }
+  .cake-top::before,
+  .cake-top::after {
+    content: "";
+    position: absolute;
+    bottom: -11px;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: #ffeaf2;
+  }
+  .cake-top::before { left: 20px; }
+  .cake-top::after  { right: 20px; }
+
+  /* ---- 数字蜡烛 ---- */
+  .candles {
+    position: absolute;
+    left: 50%;
+    bottom: 106px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 4px;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .num-candle {
+    position: relative;
+    width: 52px;
+    height: 86px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    transform-origin: 50% 100%;
+    animation: candleIn .45s cubic-bezier(.2,1.4,.5,1) backwards;
+  }
+  .num-candle:nth-child(1) { transform: rotate(-2deg); }
+  .num-candle:nth-child(2) { transform: rotate(1.5deg); }
+  .num-candle:nth-child(3) { transform: rotate(-1deg); }
+
+  @keyframes candleIn {
+    from { opacity: 0; transform: translateY(16px) scale(.7); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .num-svg {
+    width: 52px;
+    height: 84px;
+    overflow: visible;
+    filter: drop-shadow(0 3px 5px rgba(0,0,0,.3));
+  }
+
+  .flame {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 15px;
+    height: 22px;
+    margin-left: -7.5px;
+    transform-origin: 50% 100%;
+    border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+    background: radial-gradient(circle at 50% 75%, #fff9c4 0%, #ffd54f 35%, #ff9800 70%, #ff5722 100%);
+    box-shadow: 0 0 16px 5px rgba(255,170,40,.78), 0 0 40px 12px rgba(255,120,0,.32);
+    animation: flicker .14s infinite alternate;
+    transition: opacity .35s ease, transform .35s ease;
+  }
+
+  @keyframes flicker {
+    from { transform: scale(1, 1) rotate(-2deg); }
+    to   { transform: scale(1.08, .93) rotate(2deg); }
+  }
+
+  /* 吹灭后火苗消失 */
+  #blow-check:checked ~ .scene-inner .num-candle .flame,
+  .num-candle.out .flame {
+    opacity: 0;
+    transform: scale(.25);
+    animation: none;
+  }
+
+  .smoke {
+    position: absolute;
+    left: 50%;
+    top: 2px;
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
+    border-radius: 50%;
+    background: rgba(225,232,248,.88);
+    filter: blur(2px);
+    pointer-events: none;
+    animation: smokeUp 1.8s ease-out forwards;
+  }
+  @keyframes smokeUp {
+    0%   { opacity: .9; transform: translate(0, 0) scale(.5); }
+    50%  { opacity: .5; transform: translate(8px, -28px) scale(1.2); }
+    100% { opacity: 0;  transform: translate(-7px, -62px) scale(1.9); }
+  }
+
+  /* ---- 引导文案 ---- */
+  .guide-box {
+    margin-top: 6px;
+    text-align: center;
+  }
+
+  #blow-check:checked ~ .scene-inner .guide-box {
+    display: none;
+  }
+
+  .blow-guide {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #ffdbe9;
+    text-align: center;
+    font-weight: 600;
+    max-width: 310px;
+  }
+
+  .mic-status {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: rgba(255,255,255,.7);
+    text-align: center;
+  }
+
+  /* ---- 明显的红色圆形吹蜡烛按钮 ---- */
+  .red-blow-btn {
+    margin-top: 14px;
+    width: 98px;
+    height: 98px;
+    border-radius: 50%;
+    border: 4px solid rgba(255,255,255,.85);
+    background: radial-gradient(circle at 35% 28%, #ff6b6b 0%, #e11d2e 55%, #9e0b1c 100%);
+    color: #fff;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    box-shadow: 0 0 0 8px rgba(225,29,46,.22), 0 12px 30px rgba(225,29,46,.55);
+    cursor: pointer;
+    animation: redPulse 1.7s ease-in-out infinite;
+    text-decoration: none;
+  }
+  .red-blow-btn span { font-size: 22px; letter-spacing: 1px; }
+  .red-blow-btn small { font-size: 12px; font-weight: 600; opacity: .94; }
+  .red-blow-btn:active { transform: scale(.93); }
+
+  #blow-check:checked ~ .scene-inner .red-blow-btn {
+    display: none;
+  }
+
+  @keyframes redPulse {
+    0%, 100% { box-shadow: 0 0 0 6px rgba(225,29,46,.22), 0 12px 28px rgba(225,29,46,.5); }
+    50%      { box-shadow: 0 0 0 14px rgba(225,29,46,.08), 0 12px 32px rgba(225,29,46,.68); }
+  }
+
+  /* 吹灭后的操作区 */
+  .after-actions {
+    margin-top: 14px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  #blow-check:checked ~ .scene-inner .after-actions {
+    display: flex;
+  }
+
+  .music-btn {
+    padding: 10px 22px;
+    border-radius: 999px;
+    border: none;
+    font-size: 14px;
+    font-weight: 700;
+    color: #3a0d2a;
+    background: linear-gradient(135deg, #ffd166, #ff9ec4);
+    box-shadow: 0 6px 18px rgba(255,150,190,.4);
+    cursor: pointer;
+  }
+  .music-btn:active { transform: scale(.96); }
+
+  .again-btn {
+    padding: 10px 22px;
+    font-size: 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.3);
+    background: rgba(255,255,255,.06);
+    color: rgba(255,255,255,.85);
+    cursor: pointer;
+  }
+
+  /* 预览模式下的底部按钮 */
+  .preview-actions {
+    margin-top: 14px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  /* 彩纸 */
+  .confetti {
+    position: fixed;
+    top: -24px;
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 999;
+    animation: fall linear forwards;
+  }
+  @keyframes fall {
+    0%   { transform: translate(0, -10px) rotate(0deg); opacity: 1; }
+    100% { transform: translate(var(--x), 105vh) rotate(var(--r)); opacity: .85; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= 设置页（导出的送人版不包含这一块） ================= -->
+<section id="setup" class="screen">
+  <div class="card">
+    <h1>🎂 生日惊喜制作</h1>
+    <p class="sub">提前设置好照片、祝福和数字蜡烛，导出送人版 HTML 后，对方打开直接就是插好蜡烛的蛋糕</p>
+
+    <div class="field">
+      <label class="label">照片（最多 6 张，不传用默认占位图）</label>
+      <input id="photoInput" type="file" accept="image/*" multiple hidden>
+      <div class="upload-btn" id="uploadBtn">📷 选择照片</div>
+      <div class="preview" id="preview"></div>
+    </div>
+
+    <div class="field">
+      <label class="label" for="numberInput">蜡烛数字（1～3 位，如 18、6、20）</label>
+      <input id="numberInput" class="text-input" type="text" inputmode="numeric" maxlength="3" value="18" placeholder="例如：18">
+    </div>
+
+    <div class="field">
+      <label class="label" for="msgInput">吹完蜡烛后显示的生日祝福</label>
+      <textarea id="msgInput" maxlength="120" placeholder="生日快乐！愿你天天开心，万事胜意 🎉"></textarea>
+    </div>
+
+    <div class="btn-row">
+      <button id="previewBtn" class="primary" type="button">🎉 预览蛋糕效果</button>
+      <button id="exportBtn" class="secondary" type="button">📤 导出送人版 HTML</button>
+    </div>
+
+    <p class="tip-note">导出后把 HTML 发给对方，对方打开直接就是插好数字蜡烛的蛋糕，吹灭或点红色按钮后显示照片、祝福并播放生日快乐歌。</p>
+  </div>
+</section>
+
+<!-- ================= 场景页 ================= -->
+<section id="scene" class="screen hidden">
+  <input type="checkbox" id="blow-check" class="blow-check">
+
+  <div class="scene-inner">
+    <!-- 吹灭后显示的照片和祝福 -->
+    <div class="reveal-area" id="revealArea">
+      <div class="photos" id="photos"></div>
+      <h2 class="greet" id="greet"></h2>
+    </div>
+
+    <div id="beforeTitle" class="before-title">🎂 许个愿，吹蜡烛吧</div>
+
+    <!-- 蛋糕 + 数字蜡烛 -->
+    <div class="cake-wrap">
+      <div class="cake" id="cake">
+        <div class="candles" id="candles"></div>
+        <div class="cake-top"></div>
+        <div class="cake-body"></div>
+        <div class="plate"></div>
+      </div>
+    </div>
+
+    <div class="guide-box">
+      <p class="blow-guide" id="guideText">对着手机麦克风吹气 💨，或点击下方红色圆形按钮</p>
+      <p class="mic-status" id="micStatus">💡 正在检测麦克风，也可随时点红色按钮</p>
+    </div>
+
+    <!-- 明显的红色圆形按钮 -->
+    <label for="blow-check" id="blowBtn" class="red-blow-btn" role="button">
+      <span>吹</span>
+      <small>💨 点我</small>
+    </label>
+
+    <div class="after-actions">
+      <button id="musicBtn" class="music-btn" type="button">🎵 生日快乐歌</button>
+      <button id="againBtn" class="again-btn" type="button">再玩一次</button>
+    </div>
+
+    <!-- 仅预览模式显示的返回按钮 -->
+    <div class="preview-actions" id="previewActions">
+      <button id="backSetupBtn" class="again-btn" type="button">返回修改</button>
+    </div>
+  </div>
+</section>
+
+<script id="main-script">
+(function () {
+  'use strict';
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+
+  /* ---------- 占位图 ---------- */
+  const PLACEHOLDER = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">' +
+      '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0%" stop-color="#ffd6e8"/>' +
+        '<stop offset="50%" stop-color="#ffe9c7"/>' +
+        '<stop offset="100%" stop-color="#c5d8ff"/>' +
+      '</linearGradient></defs>' +
+      '<rect width="300" height="300" fill="url(#g)"/>' +
+      '<circle cx="150" cy="118" r="50" fill="#ffffff" opacity="0.6"/>' +
+      '<path d="M150 176c-42 0-76 30-82 70h164c-6-40-40-70-82-70z" fill="#ffffff" opacity="0.6"/>' +
+    '</svg>'
+  );
+
+  /* ---------- 数字蜡烛路径 ---------- */
+  const DIGIT_PATHS = {
+    '0': 'M28 26 C17 26 17 72 28 72 C39 72 39 26 28 26 Z',
+    '1': 'M21 36 L30 26 L30 72',
+    '2': 'M19 35 C19 24 37 24 37 35 C37 46 20 54 19 72 L39 72',
+    '3': 'M19 33 C21 24 37 24 37 35 C37 43 29 47 27 47 C30 47 39 52 39 62 C39 73 21 73 18 64',
+    '4': 'M35 72 L35 26 L17 58 L41 58',
+    '5': 'M37 26 L21 26 L19 46 C27 42 39 45 39 58 C39 71 22 73 18 64',
+    '6': 'M36 27 C23 27 19 42 19 56 C19 69 25 73 29 73 C37 73 39 64 39 58 C39 50 34 46 28 46 C22 46 19 50 19 55',
+    '7': 'M19 26 L38 26 L25 72',
+    '8': 'M28 46 C19 46 19 26 28 26 C37 26 37 46 28 46 Z M28 46 C18 46 18 72 28 72 C38 72 38 46 28 46 Z',
+    '9': 'M19 63 C20 72 34 74 37 61 C39 49 37 26 28 26 C19 26 17 36 19 45 C21 54 35 55 37 44'
+  };
+
+  const CANDLE_COLORS = [
+    ['#ff8ab5', '#ff4f93'],
+    ['#ffd166', '#ff9f1c'],
+    ['#7ee8fa', '#2ec4e6'],
+    ['#c39bff', '#8b5cf6']
+  ];
+
+  function buildCandleSvg(digit, idx) {
+    const colors = CANDLE_COLORS[idx % CANDLE_COLORS.length];
+    const gradId = 'cg_' + idx + '_' + Math.random().toString(36).slice(2, 7);
+    const path = DIGIT_PATHS[digit] || DIGIT_PATHS['8'];
+
+    return `
+      <svg class="num-svg" viewBox="0 0 56 84" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="${gradId}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${colors[0]}"/>
+            <stop offset="100%" stop-color="${colors[1]}"/>
+          </linearGradient>
+        </defs>
+        <path d="${path}" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="15"
+              stroke-linecap="round" stroke-linejoin="round" transform="translate(0, 8)"/>
+        <path d="${path}" fill="none" stroke="url(#${gradId})" stroke-width="13"
+              stroke-linecap="round" stroke-linejoin="round" transform="translate(0, 8)"/>
+        <path d="${path}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3.5"
+              stroke-linecap="round" stroke-linejoin="round"
+              stroke-dasharray="2 7" transform="translate(0, 8)"/>
+        <line x1="28" y1="20" x2="28" y2="30" stroke="#2b2b2b"
+              stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+    `;
+  }
+
+  function createNumberCandlesHTML(numberStr) {
+    let clean = String(numberStr || '').replace(/\D/g, '').slice(0, 3);
+    if (!clean) clean = '18';
+    return clean.split('').map((digit, idx) => `
+      <div class="num-candle" style="animation-delay:${(idx * 0.12).toFixed(2)}s">
+        ${buildCandleSvg(digit, idx)}
+        <i class="flame"></i>
+      </div>
+    `).join('');
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  /* ---------- 状态 ---------- */
+  const state = {
+    photos: [],
+    message: '',
+    number: '18'
+  };
+
+  /* ---------- 判断当前是否为导出的送人版 ---------- */
+  const isGiftMode = !document.getElementById('setup');
+
+  /* ---------- 获取元素 ---------- */
+  const setupEl    = $('#setup');
+  const sceneEl    = $('#scene');
+  const photoInput = $('#photoInput');
+  const uploadBtn  = $('#uploadBtn');
+  const previewEl  = $('#preview');
+  const numberInput= $('#numberInput');
+  const msgInput   = $('#msgInput');
+  const previewBtn = $('#previewBtn');
+  const exportBtn  = $('#exportBtn');
+
+  const blowCheck  = $('#blow-check');
+  const revealArea = $('#revealArea');
+  const photosEl   = $('#photos');
+  const greetEl    = $('#greet');
+  const beforeTitle= $('#beforeTitle');
+  const cakeEl     = $('#cake');
+  const candlesEl  = $('#candles');
+  const guideText  = $('#guideText');
+  const micStatus  = $('#micStatus');
+  const blowBtn    = $('#blowBtn');
+  const musicBtn   = $('#musicBtn');
+  const againBtn   = $('#againBtn');
+  const previewActions = $('#previewActions');
+  const backSetupBtn   = $('#backSetupBtn');
+
+  /* ========================================================
+     设置页逻辑（仅在非送人版中绑定）
+     ======================================================== */
+  if (!isGiftMode) {
+    uploadBtn.addEventListener('click', () => photoInput.click());
+
+    photoInput.addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      files.forEach((f) => {
+        if (!f.type || !f.type.startsWith('image/')) return;
+        if (state.photos.length >= 6) return;
+        compressImage(f).then((dataUrl) => {
+          if (state.photos.length >= 6) return;
+          state.photos.push(dataUrl);
+          renderPreview();
+        }).catch(() => {});
+      });
+      e.target.value = '';
+    });
+
+    previewBtn.addEventListener('click', () => {
+      readSettingsFromForm();
+      renderSceneDOM();
+      setupEl.classList.add('hidden');
+      sceneEl.classList.remove('hidden');
+      previewActions.classList.remove('hidden');
+      startSceneRuntime();
+      window.scrollTo(0, 0);
+    });
+
+    exportBtn.addEventListener('click', () => {
+      readSettingsFromForm();
+      exportGiftHtml();
+    });
+
+    backSetupBtn.addEventListener('click', () => {
+      stopMic();
+      sceneEl.classList.add('hidden');
+      setupEl.classList.remove('hidden');
+      window.scrollTo(0, 0);
+    });
+  } else {
+    // 送人版隐藏“返回修改”
+    if (previewActions) previewActions.classList.add('hidden');
+  }
+
+  function compressImage(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxSide = 520;
+          let w = img.width, h = img.height;
+          if (w > maxSide || h > maxSide) {
+            const scale = maxSide / Math.max(w, h);
+            w = Math.round(w * scale);
+            h = Math.round(h * scale);
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', 0.8));
+        };
+        img.onerror = reject;
+        img.src = reader.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function renderPreview() {
+    previewEl.innerHTML = '';
+    state.photos.forEach((url, i) => {
+      const box = document.createElement('div');
+      box.className = 'thumb';
+
+      const img = document.createElement('img');
+      img.src = url;
+      img.alt = '';
+
+      const rm = document.createElement('button');
+      rm.className = 'rm';
+      rm.type = 'button';
+      rm.textContent = '×';
+      rm.addEventListener('click', () => {
+        state.photos.splice(i, 1);
+        renderPreview();
+      });
+
+      box.append(img, rm);
+      previewEl.appendChild(box);
+    });
+  }
+
+  function readSettingsFromForm() {
+    state.number = (numberInput.value || '18').replace(/\D/g, '').slice(0, 3) || '18';
+    state.message = msgInput.value.trim();
+  }
+
+  /* ========================================================
+     渲染场景内容（预览模式使用）
+     ======================================================== */
+  function renderSceneDOM() {
+    candlesEl.innerHTML = createNumberCandlesHTML(state.number);
+
+    const photos = state.photos.length ? state.photos.slice(0, 6) : [PLACEHOLDER];
+    photosEl.innerHTML = photos.map((url, i) => `
+      <div class="photo" style="animation-delay:${(i * 0.08).toFixed(2)}s">
+        <img src="${url}" alt="">
+      </div>
+    `).join('');
+
+    greetEl.textContent = state.message || '生日快乐！愿你天天开心，万事胜意 🎉';
+  }
+
+  /* ========================================================
+     场景运行逻辑
+     ======================================================== */
+  let micCtx = null;
+  let micAnalyser = null;
+  let micStream = null;
+  let micRAF = null;
+  let micBuf = null;
+  let loudFrames = 0;
+  let micTimeout = null;
+  let blowHandled = false;
+
+  function startSceneRuntime() {
+    blowHandled = false;
+    if (blowCheck) blowCheck.checked = false;
+
+    // 重置火焰状态
+    document.querySelectorAll('.num-candle').forEach((c) => {
+      c.classList.remove('out');
+      const smoke = c.querySelector('.smoke');
+      if (smoke) smoke.remove();
+    });
+
+    if (micStatus) {
+      micStatus.textContent = '🎤 正在尝试开启麦克风…（随时可点红色按钮）';
+    }
+
+    startMicWithTimeout();
+  }
+
+  /* 监听 checkbox 状态变化（红色按钮点击 / 麦克风吹气都会触发） */
+  if (blowCheck) {
+    blowCheck.addEventListener('change', () => {
+      if (blowCheck.checked) {
+        handleBlowOut();
+      } else {
+        handleReset();
+      }
+    });
+  }
+
+  function startMicWithTimeout() {
+    stopMic();
+    let settled = false;
+
+    micTimeout = setTimeout(() => {
+      if (settled || blowHandled) return;
+      settled = true;
+      if (micStatus) {
+        micStatus.textContent = '💡 未开启麦克风，请直接点击下方红色圆形按钮';
+      }
+    }, 2600);
+
+    if (!navigator.mediaDevices ||
+        typeof navigator.mediaDevices.getUserMedia !== 'function' ||
+        window.isSecureContext === false) {
+      clearTimeout(micTimeout);
+      if (micStatus) {
+        micStatus.textContent = '💡 当前环境无法使用麦克风，请点击下方红色圆形按钮';
+      }
+      return;
+    }
+
+    navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+    }).then((stream) => {
+      if (settled || blowHandled) {
+        stream.getTracks().forEach((t) => t.stop());
+        return;
+      }
+      settled = true;
+      clearTimeout(micTimeout);
+
+      micStream = stream;
+
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) {
+        if (micStatus) micStatus.textContent = '💡 请点击下方红色圆形按钮吹灭蜡烛';
+        return;
+      }
+
+      micCtx = new AC();
+      if (micCtx.state === 'suspended') {
+        micCtx.resume().catch(() => {});
+      }
+
+      const src = micCtx.createMediaStreamSource(micStream);
+      micAnalyser = micCtx.createAnalyser();
+      micAnalyser.fftSize = 1024;
+      micAnalyser.smoothingTimeConstant = 0.2;
+      src.connect(micAnalyser);
+
+      micBuf = new Uint8Array(micAnalyser.fftSize);
+      loudFrames = 0;
+
+      if (micStatus) {
+        micStatus.textContent = '🎤 麦克风已开启：直接对着手机吹气，或点击红色按钮';
+      }
+
+      micLoop();
+    }).catch(() => {
+      if (settled || blowHandled) return;
+      settled = true;
+      clearTimeout(micTimeout);
+      if (micStatus) {
+        micStatus.textContent = '💡 麦克风未授权，请点击下方红色圆形按钮吹灭蜡烛';
+      }
+    });
+  }
+
+  function micLoop() {
+    if (blowHandled || !micAnalyser) return;
+
+    micAnalyser.getByteTimeDomainData(micBuf);
+
+    let sum = 0;
+    for (let i = 0; i < micBuf.length; i++) {
+      const v = (micBuf[i] - 128) / 128;
+      sum += v * v;
+    }
+    const rms = Math.sqrt(sum / micBuf.length);
+
+    if (rms > 0.14) {
+      loudFrames++;
+      if (loudFrames >= 6) {
+        triggerBlow();
+        return;
+      }
+    } else if (loudFrames > 0) {
+      loudFrames--;
+    }
+
+    micRAF = requestAnimationFrame(micLoop);
+  }
+
+  function triggerBlow() {
+    if (blowHandled) return;
+    if (blowCheck && !blowCheck.checked) {
+      blowCheck.checked = true;
+      blowCheck.dispatchEvent(new Event('change'));
+    } else {
+      handleBlowOut();
+    }
+  }
+
+  function stopMic() {
+    if (micTimeout) { clearTimeout(micTimeout); micTimeout = null; }
+    if (micRAF) { cancelAnimationFrame(micRAF); micRAF = null; }
+    if (micStream) {
+      micStream.getTracks().forEach((t) => t.stop());
+      micStream = null;
+    }
+    if (micCtx) {
+      try { micCtx.close(); } catch (e) {}
+      micCtx = null;
+    }
+    micAnalyser = null;
+    micBuf = null;
+  }
+
+  /* ========================================================
+     吹灭处理
+     ======================================================== */
+  function handleBlowOut() {
+    if (blowHandled) return;
+    blowHandled = true;
+
+    stopMic();
+
+    // 烟雾动画
+    document.querySelectorAll('.num-candle').forEach((candle, i) => {
+      setTimeout(() => {
+        candle.classList.add('out');
+        const s = document.createElement('i');
+        s.className = 'smoke';
+        candle.appendChild(s);
+        setTimeout(() => s.remove(), 2000);
+      }, i * 120);
+    });
+
+    // 弹跳 + 彩纸 + 振动 + 生日快乐歌
+    setTimeout(() => {
+      if (cakeEl) cakeEl.classList.add('bounce');
+      fireConfetti();
+      if (navigator.vibrate) navigator.vibrate([30, 40, 30]);
+      playBirthdaySong();
+    }, 220);
+  }
+
+  function handleReset() {
+    blowHandled = false;
+    stopMic();
+    if (cakeEl) cakeEl.classList.remove('bounce');
+    document.querySelectorAll('.num-candle').forEach((c) => {
+      c.classList.remove('out');
+      const s = c.querySelector('.smoke');
+      if (s) s.remove();
+    });
+    if (micStatus) {
+      micStatus.textContent = '🎤 正在尝试开启麦克风…（随时可点红色按钮）';
+    }
+    startMicWithTimeout();
+  }
+
+  /* ========================================================
+     生日快乐歌（Web Audio 合成）
+     ======================================================== */
+  let songCtx = null;
+
+  function playBirthdaySong() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+
+    try {
+      if (!songCtx) songCtx = new AC();
+      if (songCtx.state === 'suspended') songCtx.resume().catch(() => {});
+
+      const now = songCtx.currentTime + 0.06;
+
+      // 标准《祝你生日快乐》旋律
+      const notes = [
+        ['G4', 0.36], ['G4', 0.36], ['A4', 0.72], ['G4', 0.72], ['C5', 0.72], ['B4', 1.15],
+        ['G4', 0.36], ['G4', 0.36], ['A4', 0.72], ['G4', 0.72], ['D5', 0.72], ['C5', 1.15],
+        ['G4', 0.36], ['G4', 0.36], ['G5', 0.72], ['E5', 0.72], ['C5', 0.72], ['B4', 0.72], ['A4', 1.15],
+        ['F5', 0.36], ['F5', 0.36], ['E5', 0.72], ['C5', 0.72], ['D5', 0.72], ['C5', 1.35]
+      ];
+
+      const freqMap = {
+        G4: 392.00,
+        A4: 440.00,
+        B4: 493.88,
+        C5: 523.25,
+        D5: 587.33,
+        E5: 659.25,
+        F5: 698.46,
+        G5: 783.99
+      };
+
+      let t = now;
+
+      notes.forEach(([name, dur]) => {
+        const freq = freqMap[name];
+
+        // 主音色
+        const osc = songCtx.createOscillator();
+        const gain = songCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, t);
+
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(0.22, t + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.92);
+
+        osc.connect(gain);
+        gain.connect(songCtx.destination);
+        osc.start(t);
+        osc.stop(t + dur);
+
+        // 泛音，做成音乐盒/八音盒感觉
+        const osc2 = songCtx.createOscillator();
+        const gain2 = songCtx.createGain();
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(freq * 2, t);
+
+        gain2.gain.setValueAtTime(0.0001, t);
+        gain2.gain.exponentialRampToValueAtTime(0.08, t + 0.02);
+        gain2.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.85);
+
+        osc2.connect(gain2);
+        gain2.connect(songCtx.destination);
+        osc2.start(t);
+        osc2.stop(t + dur);
+
+        t += dur;
+      });
+    } catch (e) {}
+  }
+
+  if (musicBtn) {
+    musicBtn.addEventListener('click', () => {
+      playBirthdaySong();
+    });
+  }
+
+  /* ========================================================
+     彩纸
+     ======================================================== */
+  function fireConfetti() {
+    const colors = ['#ff6b9d', '#ffd166', '#6be3ff', '#a78bfa', '#7ce38b', '#ff9f43', '#ffffff'];
+    for (let i = 0; i < 75; i++) {
+      const el = document.createElement('i');
+      el.className = 'confetti';
+
+      const w = 6 + Math.random() * 8;
+      el.style.left = (Math.random() * 100) + 'vw';
+      el.style.width = w + 'px';
+      el.style.height = (w * 0.5 + Math.random() * 8) + 'px';
+      el.style.background = colors[(Math.random() * colors.length) | 0];
+      el.style.animationDelay = (Math.random() * 0.6) + 's';
+      el.style.animationDuration = (1.8 + Math.random() * 1.8) + 's';
+      el.style.setProperty('--x', (Math.random() * 160 - 80) + 'px');
+      el.style.setProperty('--r', (Math.random() * 900 - 450) + 'deg');
+
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 4800);
+    }
+  }
+
+  /* ========================================================
+     再玩一次
+     ======================================================== */
+  if (againBtn) {
+    againBtn.addEventListener('click', () => {
+      if (blowCheck) {
+        blowCheck.checked = false;
+        blowCheck.dispatchEvent(new Event('change'));
+      } else {
+        handleReset();
+      }
+    });
+  }
+
+  /* ========================================================
+     导出送人版 HTML（核心修复：不包含设置页，直接显示蛋糕）
+     ======================================================== */
+  function exportGiftHtml() {
+    const photos = state.photos.length ? state.photos.slice(0, 6) : [PLACEHOLDER];
+    const greet = state.message || '生日快乐！愿你天天开心，万事胜意 🎉';
+    const number = state.number || '18';
+
+    const candlesHtml = createNumberCandlesHTML(number);
+    const photosHtml = photos.map((url, i) => `
+      <div class="photo" style="animation-delay:${(i * 0.08).toFixed(2)}s">
+        <img src="${url}" alt="">
+      </div>
+    `).join('');
+
+    const cssText = document.getElementById('main-style').textContent;
+    const scriptText = document.getElementById('main-script').textContent;
+
+    const giftHtml = `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0620">
+<title>生日快乐 🎂</title>
+<style>${cssText}</style>
+</head>
+<body>
+
+<section id="scene" class="screen">
+  <input type="checkbox" id="blow-check" class="blow-check">
+
+  <div class="scene-inner">
+    <div class="reveal-area" id="revealArea">
+      <div class="photos" id="photos">${photosHtml}</div>
+      <h2 class="greet" id="greet">${escapeHtml(greet)}</h2>
+    </div>
+
+    <div id="beforeTitle" class="before-title">🎂 许个愿，吹蜡烛吧</div>
+
+    <div class="cake-wrap">
+      <div class="cake" id="cake">
+        <div class="candles" id="candles">${candlesHtml}</div>
+        <div class="cake-top"></div>
+        <div class="cake-body"></div>
+        <div class="plate"></div>
+      </div>
+    </div>
+
+    <div class="guide-box">
+      <p class="blow-guide" id="guideText">对着手机麦克风吹气 💨，或点击下方红色圆形按钮</p>
+      <p class="mic-status" id="micStatus">💡 麦克风未开启时也可直接点红色按钮</p>
+    </div>
+
+    <label for="blow-check" id="blowBtn" class="red-blow-btn" role="button">
+      <span>吹</span>
+      <small>💨 点我</small>
+    </label>
+
+    <div class="after-actions">
+      <button id="musicBtn" class="music-btn" type="button">🎵 生日快乐歌</button>
+      <button id="againBtn" class="again-btn" type="button">再玩一次</button>
+    </div>
+
+    <div class="preview-actions hidden" id="previewActions">
+      <button id="backSetupBtn" class="again-btn" type="button">返回修改</button>
+    </div>
+  </div>
+</section>
+
+<script>${scriptText}<\/script>
+</body>
+</html>`;
+
+    const blob = new Blob([giftHtml], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'birthday-cake.html';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }
+
+  /* ========================================================
+     初始化
+     ======================================================== */
+  if (isGiftMode) {
+    // 送人版：打开直接就是插好蜡烛的蛋糕页
+    if (sceneEl) sceneEl.classList.remove('hidden');
+    startSceneRuntime();
+  }
+})();
+</script>
+</body>
+</html>
